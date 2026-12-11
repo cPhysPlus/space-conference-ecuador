@@ -897,6 +897,17 @@
   .reveal.in { opacity: 1; transform: none; }
 
   /* ── SCHEDULE TABLE ── */
+  /* ── PARTICIPANTS ── */
+  .part-wrap { margin-top: 1.5rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 4px 24px rgba(8,24,72,0.07); }
+  .part-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .part-table th { text-align: left; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); padding: 14px 18px; border-bottom: 1px solid var(--border); background: rgba(5,80,160,0.04); }
+  .part-table td { padding: 10px 18px; color: var(--muted); border-bottom: 1px solid var(--border); vertical-align: top; }
+  .part-table tbody tr:last-child td { border-bottom: none; }
+  .part-table tbody tr:hover td { background: rgba(5,80,160,0.04); }
+  .part-table td.pt-name { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .pt-badge { display: inline-block; margin-left: 8px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 1px 8px; font-weight: 500; vertical-align: middle; }
+  @media (max-width: 640px) { .part-table td.pt-name { white-space: normal; } .part-table td, .part-table th { padding: 9px 12px; } }
+
   .sched-wrap {
     overflow-x: auto; margin-top: 2rem;
     border-radius: 12px; box-shadow: 0 4px 24px rgba(8,24,72,0.08);
@@ -1053,6 +1064,7 @@
     <li><a href="#speakers">Speakers</a></li>
     <li><a href="#topics">Topics</a></li>
     <li><a href="#programme">Programme</a></li>
+    <li><a href="#participants">Participants</a></li>
     <li><a class="nav-cta" href="#contributions">Submit your work</a></li>
     <li><a class="nav-cta" href="#registration">Registration</a></li>
     <li><a class="nav-cta" href="#scholarships">Scholarships</a></li>
@@ -1491,6 +1503,80 @@
 <hr class="divider"/>
 
 <!-- DATES -->
+<section id="participants" class="reveal">
+  <p class="section-label">Who is coming</p>
+  <h2>Participants</h2>
+  <p>Registered participants and invited speakers (61 so far). The list is updated as registrations are confirmed.</p>
+  <div class="part-wrap">
+    <table class="part-table">
+      <thead><tr><th>Name</th><th>Affiliation</th><th>Country</th></tr></thead>
+      <tbody>
+          <tr><td class="pt-name">Allison Katrina Abril</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Alexander Andrade</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">David Andrade</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Patrick Antolin <span class="pt-badge">Invited</span></td><td>Northumbria University</td><td>United Kingdom</td></tr>
+          <tr><td class="pt-name">Maria Celeste Artale <span class="pt-badge">Invited</span></td><td>Universidad Andrés Bello</td><td>Chile</td></tr>
+          <tr><td class="pt-name">Anderson Joel Astudillo Curay</td><td>Universidad de las Fuerzas Armadas ESPE</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Wladimir Eduardo Banda Barragán</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Ariel Josué Barrigas Barrigas</td><td>Universidad de las Fuerzas Armadas ESPE</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Omar Barrionuevo</td><td>Universidad San Francisco de Quito</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Ricardo Paúl Calderón Álvarez</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Ernesto Camacho</td><td>Pontificia Universidad Católica de Chile</td><td>Chile</td></tr>
+          <tr><td class="pt-name">Eleanor E. B. Campbell <span class="pt-badge">Invited</span></td><td>University of Edinburgh</td><td>United Kingdom</td></tr>
+          <tr><td class="pt-name">Victor Alexander Capa Sandoval</td><td>University of the Balearic Islands</td><td>Spain</td></tr>
+          <tr><td class="pt-name">Bryan Armando Cárdenas Caisaguano</td><td>Escuela Politécnica Nacional</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Mikaela Carrasco</td><td>Universitat de Barcelona</td><td>Spain</td></tr>
+          <tr><td class="pt-name">Terry Cevallos</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Robert Joel Chicaiza Cujano</td><td>Universidad de las Fuerzas Armadas ESPE</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Jerson Javier Chunez Yugsi</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Jefferson Alfredo Conza Fajardo</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Kelvin Edimar Cruz Montoya</td><td>Universidad Nacional Autónoma de Honduras</td><td>Honduras</td></tr>
+          <tr><td class="pt-name">Milagros Anahí Delgado Capelo</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Helga Denes</td><td>Universidad San Francisco de Quito</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Domenica Garzon</td><td>University of Illinois Urbana-Champaign</td><td>United States</td></tr>
+          <tr><td class="pt-name">Sofia Goglia</td><td>Universidad San Francisco de Quito</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Ariana Valentina Guerrón Fuentes</td><td>PUCE-ICAM</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Dayana Mishell Inlago Bautista</td><td>Universidad Estatal de Milagro</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Lizbeth Alexandra Lara Perugachi</td><td>Universidade Federal do Rio de Janeiro</td><td>Brazil</td></tr>
+          <tr><td class="pt-name">Oscar Lasso</td><td>Universidad de Las Américas</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Franklin Limaico Ibadango</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Luis Diego López Pérez</td><td>Universidad de San Carlos de Guatemala</td><td>Guatemala</td></tr>
+          <tr><td class="pt-name">Katherine Daniela Lucero Morales</td><td>Escuela Politécnica Nacional</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Luis Fernando Macas Ortega</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Iván Gabriel Mafla Bolaños</td><td>Universidad Internacional de La Rioja (UNIR)</td><td>Spain</td></tr>
+          <tr><td class="pt-name">Yorlan Males Araujo</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Mariannly Marquez-Pirela</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Yahira Mendoza Moncada</td><td>CENCA Bridge</td><td>Honduras</td></tr>
+          <tr><td class="pt-name">Juan Fernando Molina Morocho</td><td>Escuela Politécnica Nacional</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Marcela Janine Morillo Acosta</td><td>Universidad Nacional de Córdoba</td><td>Argentina</td></tr>
+          <tr><td class="pt-name">José Miguel Navas Núñez</td><td>Universidad San Francisco de Quito</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Nixon Mateo Ojeda Cedeño</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Valeria Olivares Sepúlveda <span class="pt-badge">Invited</span></td><td>Universidad de Santiago de Chile</td><td>Chile</td></tr>
+          <tr><td class="pt-name">Manuel Andrés Patiño Muñoz</td><td>Universidad del Cauca</td><td>Colombia</td></tr>
+          <tr><td class="pt-name">Jeimy Samantha Pazmiño Guerrón</td><td>PUCE-ICAM</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Francesco Pucci <span class="pt-badge">Invited</span></td><td>ISTP-CNR, Bari</td><td>Italy</td></tr>
+          <tr><td class="pt-name">Paulina Quijia Pilapaña</td><td>Northumbria University</td><td>United Kingdom</td></tr>
+          <tr><td class="pt-name">Domenica Solange Quizhpe Romero</td><td>Escuela Superior Politécnica de Chimborazo</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Camila Nadasdy Reyes Chamba</td><td>Escuela Superior Politécnica de Chimborazo</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Mauro Alejandro Rodríguez Choez</td><td>Universidad Técnica de Manabí</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Yeinzon Rodriguez Garcia <span class="pt-badge">Invited</span></td><td>Universidad Industrial de Santander / Universidad Antonio Nariño</td><td>Colombia</td></tr>
+          <tr><td class="pt-name">Clara Rojas</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Ángel David Salazar Guamán</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Alejandro Silva</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Juan Diego Soler <span class="pt-badge">Invited</span></td><td>University of Vienna</td><td>Austria</td></tr>
+          <tr><td class="pt-name">Osmer Suárez</td><td>Universidad Andrés Bello</td><td>Chile</td></tr>
+          <tr><td class="pt-name">Truman Tapia Mora</td><td>ICRAR, University of Western Australia</td><td>Australia</td></tr>
+          <tr><td class="pt-name">Bayron Valle</td><td>Escuela Superior Politécnica de Chimborazo</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Juan Daniel Vasconez Vela</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Nicolás Vásquez Pazmiño</td><td>Escuela Politécnica Nacional</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Enrique Vázquez-Semadeni <span class="pt-badge">Invited</span></td><td>IRyA, UNAM</td><td>Mexico</td></tr>
+          <tr><td class="pt-name">Daniel Alexander Villarruel Yánez</td><td>Universidad Yachay Tech</td><td>Ecuador</td></tr>
+          <tr><td class="pt-name">Anthony Vizcaino</td><td>Technical University of Munich</td><td>Germany</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <section id="dates" class="reveal">
   <p class="section-label">Calendar</p>
   <h2>Important dates</h2>
@@ -1513,27 +1599,27 @@
         <p>Early-bird fee available from this date.</p>
       </div>
       <div class="tl-item highlight">
-        <div class="tl-date">30 November 2026</div>
+        <div class="tl-date">2 December 2026</div>
         <h3>Student scholarship applications close</h3>
         <p>Deadline to apply for a student scholarship. <a href="#scholarships" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Apply here →</a></p>
       </div>
       <div class="tl-item">
-        <div class="tl-date">7 December 2026</div>
+        <div class="tl-date">15 December 2026</div>
         <h3>Call for contributions closes</h3>
         <p>Abstract submission deadline.</p>
       </div>
       <div class="tl-item highlight">
-        <div class="tl-date">7 December 2026</div>
+        <div class="tl-date">15 December 2026</div>
         <h3>Early-bird registration deadline</h3>
         <p>Save on the registration fee before this date.</p>
       </div>
       <div class="tl-item">
-        <div class="tl-date">10 December 2026</div>
+        <div class="tl-date">17 December 2026</div>
         <h3>Abstract acceptance notifications</h3>
         <p>Authors notified whether their contribution has been accepted. Abstracts are reviewed on a rolling basis as they are submitted.</p>
       </div>
       <div class="tl-item highlight">
-        <div class="tl-date">15 December 2026</div>
+        <div class="tl-date">22 December 2026</div>
         <h3>Registration closes — partial refunds available until this date</h3>
         <p>Final deadline for registration and payment.</p>
       </div>
@@ -1598,7 +1684,7 @@
   </div>
 
   <div class="contrib-note">
-    <span>The call for abstracts opens 1 September 2026 and closes <strong>7 December 2026</strong>. Acceptance notifications will be sent by 10 December 2026. Registration fees cover coffee breaks, lunches, and venue use — they do not include travel or accommodation.</span>
+    <span>The call for abstracts opens 1 September 2026 and closes <strong>15 December 2026</strong>. Acceptance notifications will be sent by 17 December 2026. Registration fees cover coffee breaks, lunches, and venue use — they do not include travel or accommodation.</span>
   </div>
 
   <!-- IOP PROCEEDINGS BLOCK -->
@@ -1635,9 +1721,9 @@
 <section id="registration" class="reveal">
   <p class="section-label">Registration</p>
   <h2>Registration &amp; fees</h2>
-  <p>Fees cover all administration (including certificate of attendance and conference materials), coffee breaks, lunches, and use of the conference venue. Travel, accommodation, and dinners are arranged independently. <strong>Registration opens October 2026.</strong> Early-bird pricing is available until <strong>7 December 2026</strong>.</p>
+  <p>Fees cover all administration (including certificate of attendance and conference materials), coffee breaks, lunches, and use of the conference venue. Travel, accommodation, and dinners are arranged independently. <strong>Registration opens October 2026.</strong> Early-bird pricing is available until <strong>15 December 2026</strong>.</p>
 
-  <p class="reg-key">Prices in USD · <span class="k-early">early-bird</span> until 7 Dec 2026 · <span class="k-regular">regular</span> until 15 Dec 2026</p>
+  <p class="reg-key">Prices in USD · <span class="k-early">early-bird</span> until 15 Dec 2026 · <span class="k-regular">regular</span> until 22 Dec 2026</p>
 
   <div class="reg-grid">
     <div class="reg-card">
@@ -1706,14 +1792,14 @@
 
   <div class="policy-box">
     <h3>⚠ Cancellation &amp; refund policy</h3>
-    <p>Registration fees are partially refundable until <strong>15 December 2026</strong>. A non-refundable administrative fee of <strong>30%</strong> of the registration fee will be retained to cover processing costs; the remaining 70% will be reimbursed. No refunds will be issued after 15 December 2026, regardless of reason. Registrations may be transferred to another eligible participant at no extra cost. Contact the organising committee by email before the deadline to request a cancellation or transfer.</p>
+    <p>Registration fees are partially refundable until <strong>22 December 2026</strong>. A non-refundable administrative fee of <strong>30%</strong> of the registration fee will be retained to cover processing costs; the remaining 70% will be reimbursed. No refunds will be issued after 22 December 2026, regardless of reason. Registrations may be transferred to another eligible participant at no extra cost. Contact the organising committee by email before the deadline to request a cancellation or transfer.</p>
   </div>
 
   <div class="faq" id="faq">
     <h3>Frequently asked questions</h3>
     <details>
       <summary>I am interested in participating and presenting my work. What should I do?</summary>
-      <p>First, submit your abstract on <a href="https://www.morressier.com/call-for-abstracts/ESPACE-2027" target="_blank" rel="noopener">Morressier</a> before <strong>7 December 2026</strong>. Then register by paying your fee through the <a href="https://pagos.cedia.edu.ec/transaction?code=c3J2PTZhYzZiNDQ0ZGQyMjMxNDg5M2UxNTNiNA%3D%3D" target="_blank" rel="noopener">CEDIA payment link</a>. Pay before 7 December 2026 to get the early-bird price.</p>
+      <p>First, submit your abstract on <a href="https://www.morressier.com/call-for-abstracts/ESPACE-2027" target="_blank" rel="noopener">Morressier</a> before <strong>15 December 2026</strong>. Then register by paying your fee through the <a href="https://pagos.cedia.edu.ec/transaction?code=c3J2PTZhYzZiNDQ0ZGQyMjMxNDg5M2UxNTNiNA%3D%3D" target="_blank" rel="noopener">CEDIA payment link</a>. Pay before 15 December 2026 to get the early-bird price.</p>
     </details>
     <details>
       <summary>I just want to attend, without presenting anything. What should I do?</summary>
@@ -1751,7 +1837,7 @@
 <!-- SCHOLARSHIPS -->
 <section id="scholarships" class="reveal">
   <p class="section-label">Scholarships</p>
-  <h2>Student scholarships <span style="font-size:0.5em;font-weight:600;color:#c0392b;vertical-align:middle;letter-spacing:0.02em;">— Apply by 30 Nov 2026</span></h2>
+  <h2>Student scholarships <span style="font-size:0.5em;font-weight:600;color:#c0392b;vertical-align:middle;letter-spacing:0.02em;">— Apply by 2 Dec 2026</span></h2>
   <p>eSPACE 2027 offers a limited number of scholarships to support the participation of students with limited financial resources. Each scholarship covers, fully or partially, the following during the full conference: <strong>registration fee, accommodation, and meals</strong>.</p>
 
   <div class="faq" style="margin-top:2rem;">
@@ -1769,7 +1855,7 @@
     </details>
     <details>
       <summary>How do I apply?</summary>
-      <p>Complete the application form below by <strong>30 November 2026</strong>. You will need to attach a short motivation letter and a brief justification of the requested amount. Applications are reviewed on a rolling basis as they are submitted, and results will be announced by the end of November 2026.</p>
+      <p>Complete the application form below by <strong>2 December 2026</strong>. You will need to attach a short motivation letter and a brief justification of the requested amount. Applications are reviewed on a rolling basis as they are submitted, and results will be announced by mid December 2026.</p>
     </details>
   </div>
 
