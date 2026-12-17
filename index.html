@@ -591,6 +591,16 @@
     .iop-badge { writing-mode: horizontal-tb; transform: none; }
   }
 
+  /* Abstract book & formats */
+  .fmt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; align-items: start; }
+  .fmt-col { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+  .fmt-title { margin: 0; font-size: 1.15rem; }
+  .fmt-thumb { height: 380px; display: flex; align-items: center; justify-content: center; }
+  .fmt-thumb img { width: auto; max-width: 100%; max-height: 380px; }
+  .fmt-col .btn { min-width: 220px; justify-content: center; }
+  .fmt-note { margin: 0; font-size: 14px; color: var(--muted, #364E6E); }
+  @media (max-width: 860px) { .fmt-grid { grid-template-columns: 1fr; } .fmt-thumb { height: auto; } .fmt-thumb img { max-height: 420px; } }
+
   /* Conference flyer */
   .flyer-block { display: flex; align-items: center; justify-content: center; gap: 3rem; }
   .flyer-thumb img {
@@ -1486,15 +1496,31 @@
 <hr class="divider"/>
 
 <section id="abstract-book" class="reveal">
-  <p class="section-label">Abstract book</p>
-  <h2>Book of abstracts</h2>
+  <p class="section-label">Abstract book &amp; formats</p>
+  <h2>Book of abstracts &amp; suggested presentation formats</h2>
 
-  <div class="flyer-block mt2">
-    <a class="flyer-thumb" href="astrosciences/assets/eSPACE2027_Abstract_Book.pdf" target="_blank" rel="noopener">
-      <img src="astrosciences/images/abstract-book-thumb.jpg" alt="eSPACE 2027 abstract book" loading="lazy"/>
-    </a>
-    <div class="flyer-actions">
+  <div class="fmt-grid mt2">
+    <div class="fmt-col">
+      <a class="flyer-thumb fmt-thumb" href="astrosciences/assets/eSPACE2027_Abstract_Book.pdf" target="_blank" rel="noopener">
+        <img src="astrosciences/images/abstract-book-thumb.jpg" alt="eSPACE 2027 abstract book" loading="lazy"/>
+      </a>
       <a href="astrosciences/assets/eSPACE2027_Abstract_Book.pdf" download="eSPACE2027_Abstract_Book.pdf" class="btn btn-primary">Download PDF ↓</a>
+    </div>
+    <div class="fmt-col">
+      <h3 class="fmt-title">Presentation format</h3>
+      <a class="flyer-thumb fmt-thumb" href="astrosciences/assets/eSPACE2027_talk_template.pptx" download>
+        <img src="astrosciences/images/presentation-format-thumb.jpg" alt="eSPACE 2027 presentation template" loading="lazy"/>
+      </a>
+      <a href="astrosciences/assets/eSPACE2027_talk_template.pptx" download="eSPACE2027_presentation_template.pptx" class="btn btn-outline">Download PPTX ↓</a>
+      <p class="fmt-note">For PowerPoint and Canva</p>
+    </div>
+    <div class="fmt-col">
+      <h3 class="fmt-title">Poster format</h3>
+      <a class="flyer-thumb fmt-thumb" href="astrosciences/assets/eSPACE2027_poster_template.pptx" download>
+        <img src="astrosciences/images/poster-format-thumb.jpg" alt="eSPACE 2027 poster template (A0)" loading="lazy"/>
+      </a>
+      <a href="astrosciences/assets/eSPACE2027_poster_template.pptx" download="eSPACE2027_poster_template.pptx" class="btn btn-outline">Download PPTX ↓</a>
+      <p class="fmt-note">A0 size · For PowerPoint and Canva</p>
     </div>
   </div>
 </section>
