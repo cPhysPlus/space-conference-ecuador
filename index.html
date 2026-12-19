@@ -607,6 +607,22 @@
     .fmt-col .btn { width: 100%; max-width: 320px; min-width: 0; box-sizing: border-box; }
   }
 
+  /* Submit your paper */
+  .paper-sub { margin-top: 2.75rem; }
+  .paper-sub h3.paper-title { font-size: 1.35rem; margin-bottom: 0.6rem; }
+  .paper-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 1.5rem; }
+  .paper-sub h4 { font-size: 1rem; margin: 1.5rem 0 0.75rem; }
+  .paper-recs { margin: 0 0 0 1.2rem; padding: 0; }
+  .paper-recs li { margin-bottom: 0.55rem; font-size: 0.92rem; color: var(--muted); }
+  .paper-steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+  .paper-steps li { counter-increment: step; position: relative; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1rem 1.25rem 1rem 3.6rem; box-shadow: 0 1px 6px rgba(8,24,72,0.04); }
+  .paper-steps li::before { content: counter(step); position: absolute; left: 1.1rem; top: 1rem; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    background: var(--accent); color: #fff; font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .paper-steps h5 { margin: 0 0 0.25rem; font-size: 0.95rem; }
+  .paper-steps p { margin: 0; font-size: 0.87rem; color: var(--muted); }
+  .paper-steps li.paper-fee { border-color: var(--gold); }
+
   /* Conference flyer */
   .flyer-block { display: flex; align-items: center; justify-content: center; gap: 3rem; }
   .flyer-thumb img {
@@ -1804,9 +1820,36 @@
       <div class="iop-text-col">
         <h3>Proceedings published in <a href="https://iopscience.iop.org/journal/1742-6596" target="_blank" rel="noopener">Journal of Physics: Conference Series</a></h3>
         <p>eSPACE 2027 proceedings will be published by <strong>IOP Publishing</strong> in the <em>Journal of Physics: Conference Series (JPCS)</em>. All articles are open access and free to read in perpetuity under a <strong>Creative Commons CC BY 4.0</strong> licence. Authors retain copyright. Papers undergo peer review managed by the conference organisers and are submitted via the proceedings management platform.</p>
-        <p style="margin-top:0.6rem; font-size:0.83rem; color:var(--dim);">Publication cost will be covered by the conference.</p>
+        <p style="margin-top:0.6rem; font-size:0.83rem; color:var(--dim);">The publication fee is included in your registration.</p>
       </div>
     </div>
+  </div>
+
+
+  <!-- SUBMIT YOUR PAPER -->
+  <div class="paper-sub" id="submit-paper">
+    <h3 class="paper-title">Submit your Paper</h3>
+    <p>Authors who wish to publish their work in the <strong>Journal of Physics: Conference Series (JPCS), IOPscience</strong> must follow the ethical and legal guidelines and requirements for preparing and submitting the manuscript, as set out in the IOP Publishing documents below. Full papers are due February 2027.</p>
+    <div class="paper-links">
+      <a class="btn btn-outline" href="https://publishingsupport.iopscience.iop.org/author-guidelines-for-conference-proceedings/" target="_blank" rel="noopener">Author guidelines for conference proceedings →</a>
+      <a class="btn btn-outline" href="https://publishingsupport.iopscience.iop.org/questions/templates-and-guidelines-for-proceedings-papers/" target="_blank" rel="noopener">Templates and guidelines for proceedings papers →</a>
+    </div>
+
+    <h4>Important recommendations for authors</h4>
+    <ol class="paper-recs">
+      <li>An author should <strong>not present more than two papers</strong>. This limit includes papers as first author and papers as co-author. <a href="https://publishingsupport.iopscience.iop.org/questions/ethics-of-authorship/" target="_blank" rel="noopener">Read the ethics of authorship policy</a>.</li>
+      <li>We recommend that the similarity percentage of the manuscript does <strong>not exceed 30%</strong>.</li>
+      <li>Authors who use generative AI tools must state transparently how they were used. See the <a href="https://publishingsupport.iopscience.iop.org/ethical-policy-journals/#generative-ai-tools" target="_blank" rel="noopener">IOP Publishing ethical policy on generative AI tools</a>.</li>
+    </ol>
+
+    <h4>Editorial process</h4>
+    <ol class="paper-steps">
+      <li><h5>Abstract evaluation</h5><p>The organising committee reviews the topical relevance and scientific novelty of the abstract. Acceptance authorises you to submit the full manuscript.</p></li>
+      <li><h5>Manuscript reception and check</h5><p>Authors submit the full paper following the JPCS template. A preliminary quality check screens for plagiarism, off-topic submissions and substantial scientific errors. The process is managed through the proceedings management platform.</p></li>
+      <li><h5>Peer review</h5><p>The manuscript is evaluated by at least two reviewers. Based on their reports, the Editorial Committee decides whether to accept or reject it.</p></li>
+      <li class="paper-fee"><h5>Publication fee</h5><p>Once your paper is accepted, no further payment is needed: the publication fee is included in your registration.</p></li>
+      <li><h5>Final editorial decision by IOP Publishing</h5><p>The manuscript is sent to IOP Publishing for final evaluation. The publisher may decline publication if it finds non-compliance with its editorial policies, technical requirements or quality standards.</p></li>
+    </ol>
   </div>
 
   <div class="mt2" style="text-align:center;">
