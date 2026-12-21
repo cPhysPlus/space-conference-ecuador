@@ -667,9 +667,15 @@
   .pt-qr { text-align: center; padding: 1rem; background: rgba(255,255,255,0.78); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(8,24,72,0.06); }
   .pt-qr img { width: 100%; max-width: 170px; height: auto; aspect-ratio: 1; display: block; margin: 0 auto; image-rendering: pixelated; }
   .pt-qr span { display: block; margin-top: 0.6rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--dim); text-transform: uppercase; }
+  .pt-card.pt-multi { display: block; }
+  .pt-row { display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 2.5rem; align-items: start; }
+  .pt-sep { border: 0; height: 1px; background: rgba(5,80,160,0.22); margin: 1.75rem 0; }
+  .pt-multi .pt-head { margin-bottom: 0; }
   .pt-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   @media (max-width: 760px) {
     .pt-card { grid-template-columns: 1fr; row-gap: 1.75rem; padding: 1.5rem 1.25rem; }
+    .pt-row { grid-template-columns: 1fr; row-gap: 1.75rem; }
+    .pt-head { text-align: center; }
     .pt-left { display: contents; }
     .pt-photo { order: 1; max-width: 300px; margin: 0 auto; width: 100%; }
     .pt-main { order: 2; }
@@ -1179,60 +1185,57 @@
 <section id="public-talk" class="reveal">
   <p class="section-label">Evento público gratuito</p>
   <h2>Acompáñanos en el Evento Público Gratuito</h2>
-  <div class="pt-card">
-    <div class="pt-left">
-      <figure class="pt-photo">
-        <img src="astrosciences/images/teatro-gran-colombia.jpg" alt="Interior del Teatro Gran Colombia, Ibarra" width="400" height="500" loading="lazy"/>
-      </figure>
-    </div>
-    <div class="pt-main">
+  <div class="pt-card pt-multi">
+    <canvas id="pt-canvas" aria-hidden="true"></canvas>
+    <div class="pt-head">
       <div class="pt-toprow">
-        <span class="pt-type">Sesión interactiva · Primera parte</span>
+        <span class="pt-type">Evento de divulgación científica</span>
         <span class="pt-badge">Acceso gratuito con registro previo</span>
       </div>
-      <h3>Pregunta a un/a Astrofísic@</h3>
-      <p class="pt-speaker">Con Mikaela Carrasco (Yachay Tech) y Nicolás Vásquez (EPN)</p>
-      <p class="pt-when">Jueves 7 de enero de 2027 · 17h10–17h50</p>
+      <p class="pt-when">Jueves 7 de enero de 2027 · 17h00–19h00</p>
       <p class="pt-where"><svg class="pt-pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <a href="https://www.google.com/maps/search/?api=1&amp;query=0.3517119,-78.1168430" target="_blank" rel="noopener">Teatro Gran Colombia · Ibarra, Ecuador</a></p>
-      <p class="pt-text">Como parte de eSPACE 2027, invitamos a toda la comunidad a conversar con investigadores sobre el universo. La inscripción es gratuita.</p>
-      <div class="pt-cta">
-        <div class="pt-actions">
-          <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener" class="btn btn-primary">Inscríbete gratis →</a>
+      <p class="pt-text">Como parte de eSPACE 2027, invitamos a toda la comunidad a este evento de divulgación científica. La inscripción es gratuita.</p>
+    </div>
+
+    <hr class="pt-sep"/>
+
+    <div class="pt-row">
+      <div class="pt-left">
+        <figure class="pt-photo">
+          <img src="astrosciences/images/teatro-gran-colombia.jpg" alt="Interior del Teatro Gran Colombia, Ibarra" width="400" height="500" loading="lazy"/>
+        </figure>
+      </div>
+      <div class="pt-main">
+        <h3>Pregunta a un/a Astrofísic@</h3>
+        <p class="pt-speaker">Sesión interactiva con investigadores: Mikaela Carrasco (Yachay Tech) y Nicolás Vásquez (EPN)</p>
+      </div>
+    </div>
+
+    <hr class="pt-sep"/>
+
+    <div class="pt-row">
+      <div class="pt-left">
+        <figure class="pt-photo">
+          <img src="astrosciences/images/juan-diego-soler-charla.jpg" alt="Juan Diego Soler sosteniendo su libro Historia del Universo Invisible" width="400" height="597" loading="lazy"/>
+        </figure>
+        <div class="pt-qr">
+          <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener"><img src="astrosciences/images/qr-public-talk.png" alt="Código QR para inscribirse al evento" width="200" height="200" loading="lazy"/></a>
+          <span>Escanea para inscribirte</span>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div class="pt-card">
-    <canvas id="pt-canvas" aria-hidden="true"></canvas>
-    <div class="pt-left">
-      <figure class="pt-photo">
-        <img src="astrosciences/images/juan-diego-soler-charla.jpg" alt="Juan Diego Soler sosteniendo su libro Historia del Universo Invisible" width="400" height="597" loading="lazy"/>
-      </figure>
-      <div class="pt-qr">
-        <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener"><img src="astrosciences/images/qr-public-talk.png" alt="Código QR para inscribirse a la charla" width="200" height="200" loading="lazy"/></a>
-        <span>Escanea para inscribirte</span>
-      </div>
-    </div>
-    <div class="pt-main">
-      <div class="pt-toprow">
-        <span class="pt-type">Charla de divulgación · Segunda parte</span>
-        <span class="pt-badge">Acceso gratuito con registro previo</span>
-      </div>
-      <h3>“Historia del Universo Invisible”</h3>
-      <p class="pt-speaker">A cargo de <a href="https://juandiegosoler.com" target="_blank" rel="noopener">Juan Diego Soler</a> · Departamento de Astronomía, Universidad de Viena, Austria</p>
-      <p class="pt-when">Jueves 7 de enero de 2027 · 17h50–18h30</p>
-      <p class="pt-where"><svg class="pt-pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <a href="https://www.google.com/maps/search/?api=1&amp;query=0.3517119,-78.1168430" target="_blank" rel="noopener">Teatro Gran Colombia · Ibarra, Ecuador</a></p>
-      <p class="pt-text">Como parte de eSPACE 2027, invitamos a toda la comunidad a esta charla de divulgación científica. La inscripción es gratuita.</p>
-      <ul class="pt-list">
-        <li><span>→</span><span>La charla será en español</span></li>
-        <li><span>→</span><span>Abierta a todo público, no se requieren conocimientos previos</span></li>
-        <li><span>→</span><span>Espacio para preguntas al conferencista</span></li>
-      </ul>
-      <div class="pt-cta">
-        <div class="pt-actions">
-          <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener" class="btn btn-primary">Inscríbete gratis →</a>
-          <a href="https://juandiegosoler.com" target="_blank" rel="noopener" class="btn btn-outline">Sobre el divulgador →</a>
+      <div class="pt-main">
+        <h3>“Historia del Universo Invisible”</h3>
+        <p class="pt-speaker">Charla pública de <a href="https://juandiegosoler.com" target="_blank" rel="noopener">Juan Diego Soler</a> · Departamento de Astronomía, Universidad de Viena, Austria</p>
+        <ul class="pt-list">
+          <li><span>→</span><span>El evento será en español</span></li>
+          <li><span>→</span><span>Abierto a todo público, no se requieren conocimientos previos</span></li>
+          <li><span>→</span><span>Espacio para preguntas al conferencista</span></li>
+        </ul>
+        <div class="pt-cta">
+          <div class="pt-actions">
+            <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener" class="btn btn-primary">Inscríbete gratis →</a>
+            <a href="https://juandiegosoler.com" target="_blank" rel="noopener" class="btn btn-outline">Sobre el divulgador →</a>
+          </div>
         </div>
       </div>
     </div>
