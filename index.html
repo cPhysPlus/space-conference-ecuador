@@ -673,6 +673,13 @@
   .pt-flip .pt-left { order: 2; }
   .pt-flip .pt-main { order: 1; }
   .pt-about { margin: 0 0 1.1rem; }
+  .pt-guests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin: 0 0 1.25rem; }
+  .pt-guest { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.35rem; padding: 1rem 0.75rem 0.95rem; background: rgba(255,255,255,0.78); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(8,24,72,0.06); text-decoration: none; transition: box-shadow 0.15s, transform 0.15s; }
+  .pt-guest:hover { box-shadow: 0 6px 20px rgba(8,24,72,0.14); transform: translateY(-2px); }
+  .pt-guest-photo { width: clamp(84px, 14vw, 112px); aspect-ratio: 1; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 14px rgba(8,24,72,0.18); margin-bottom: 0.3rem; }
+  .pt-guest-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .pt-guest-name { font-weight: 600; font-size: 0.98rem; color: var(--ink); line-height: 1.25; }
+  .pt-guest-aff { font-size: 0.8rem; color: var(--accent2); line-height: 1.3; border-bottom: 1px solid var(--border-em); }
   .pt-sep { border: 0; height: 1px; background: rgba(5,80,160,0.22); margin: 1.75rem 0; }
   .pt-multi .pt-head { margin-bottom: 0; }
   .pt-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -1205,11 +1212,19 @@
         <p class="pt-when" style="display:block; width:fit-content; margin:0 auto 0.75rem;">Jueves 7 de enero de 2027 · 17h00–19h00</p>
         <p class="pt-type" style="margin-bottom:0.4rem;">Sesión interactiva</p>
         <h3>Pregunta a un/a Astrofísic@</h3>
-        <p class="pt-speaker" style="margin-bottom:0.6rem;">Con l@s Profesores:</p>
-        <ul class="pt-list" style="margin-bottom:1.1rem;">
-          <li><span>→</span><span><a href="https://scholar.google.com/citations?user=xSFuWmUAAAAJ&amp;hl=es" target="_blank" rel="noopener" style="color:var(--accent2); text-decoration:none; border-bottom:1px solid var(--border-em);">Mikaela Carrasco</a> (Yachay Tech)</span></li>
-          <li><span>→</span><span><a href="https://scholar.google.com/citations?user=HS-RwzQAAAAJ&amp;hl=es" target="_blank" rel="noopener" style="color:var(--accent2); text-decoration:none; border-bottom:1px solid var(--border-em);">Nicolás Vásquez</a> (Escuela Politécnica Nacional)</span></li>
-        </ul>
+        <p class="pt-speaker" style="margin-bottom:0.8rem;">Con l@s Profesores:</p>
+        <div class="pt-guests">
+          <a class="pt-guest" href="https://scholar.google.com/citations?user=xSFuWmUAAAAJ&amp;hl=es" target="_blank" rel="noopener">
+            <span class="pt-guest-photo"><img src="astrosciences/people/mcarrasco.jpg" alt="Mikaela Carrasco" loading="lazy"/></span>
+            <span class="pt-guest-name">Mikaela Carrasco</span>
+            <span class="pt-guest-aff">Yachay Tech University</span>
+          </a>
+          <a class="pt-guest" href="https://scholar.google.com/citations?user=HS-RwzQAAAAJ&amp;hl=es" target="_blank" rel="noopener">
+            <span class="pt-guest-photo"><img src="astrosciences/people/nvasquez.jpeg" alt="Nicolás Vásquez" loading="lazy"/></span>
+            <span class="pt-guest-name">Nicolás Vásquez</span>
+            <span class="pt-guest-aff">Escuela Politécnica Nacional</span>
+          </a>
+        </div>
         <p class="pt-where"><svg class="pt-pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <a href="https://www.google.com/maps/search/?api=1&amp;query=0.3517119,-78.1168430" target="_blank" rel="noopener">Teatro Gran Colombia · Ibarra, Ecuador</a></p>
       </div>
     </div>
