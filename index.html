@@ -669,6 +669,9 @@
   .pt-qr span { display: block; margin-top: 0.6rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--dim); text-transform: uppercase; }
   .pt-card.pt-multi { display: block; }
   .pt-row { display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 2.5rem; align-items: start; }
+  .pt-flip { grid-template-columns: minmax(0, 1fr) 260px; }
+  .pt-flip .pt-left { order: 2; }
+  .pt-flip .pt-main { order: 1; }
   .pt-sep { border: 0; height: 1px; background: rgba(5,80,160,0.22); margin: 1.75rem 0; }
   .pt-multi .pt-head { margin-bottom: 0; }
   .pt-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -1187,7 +1190,7 @@
   <h2>Acompáñanos en el Evento Público Gratuito</h2>
   <div class="pt-card pt-multi">
     <canvas id="pt-canvas" aria-hidden="true"></canvas>
-    <div class="pt-row">
+    <div class="pt-row pt-flip">
       <div class="pt-left">
         <figure class="pt-photo">
           <img src="astrosciences/images/teatro-gran-colombia.jpg" alt="Interior del Teatro Gran Colombia, Ibarra" width="400" height="500" loading="lazy"/>
@@ -1203,11 +1206,6 @@
         <p class="pt-when">Jueves 7 de enero de 2027 · 17h00–19h00</p>
         <p class="pt-where"><svg class="pt-pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <a href="https://www.google.com/maps/search/?api=1&amp;query=0.3517119,-78.1168430" target="_blank" rel="noopener">Teatro Gran Colombia · Ibarra, Ecuador</a></p>
         <p class="pt-text">Como parte de eSPACE 2027, invitamos a toda la comunidad a conversar con investigadores sobre el universo. La inscripción es gratuita.</p>
-        <div class="pt-cta">
-          <div class="pt-actions">
-            <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener" class="btn btn-primary">Inscríbete gratis →</a>
-          </div>
-        </div>
       </div>
     </div>
 
