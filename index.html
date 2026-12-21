@@ -667,6 +667,13 @@
   .pt-qr { text-align: center; padding: 1rem; background: rgba(255,255,255,0.78); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(8,24,72,0.06); }
   .pt-qr img { width: 100%; max-width: 170px; height: auto; aspect-ratio: 1; display: block; margin: 0 auto; image-rendering: pixelated; }
   .pt-qr span { display: block; margin-top: 0.6rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--dim); text-transform: uppercase; }
+  .pt-parts { display: grid; gap: 0.9rem; margin: 0 0 1.25rem; }
+  .pt-part { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.1rem; background: rgba(255,255,255,0.78); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(8,24,72,0.06); }
+  .pt-num { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--mono); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .pt-part h3 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 0.3rem; }
+  .pt-part p { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.95rem; text-align: left; }
+  .pt-part .pt-kind { color: var(--ink); font-weight: 600; }
+  .pt-part .pt-kind a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid var(--border-em); }
   .pt-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   @media (max-width: 760px) {
     .pt-card { grid-template-columns: 1fr; row-gap: 1.75rem; padding: 1.5rem 1.25rem; }
@@ -674,19 +681,13 @@
     .pt-photo { order: 1; max-width: 300px; margin: 0 auto; width: 100%; }
     .pt-main { order: 2; }
     .pt-qr { order: 3; max-width: 300px; margin: 0 auto; width: 100%; }
-    .pt-venue { order: 4; }
-    .pt-actions { justify-content: center; }
+      .pt-actions { justify-content: center; }
     .pt-main { text-align: center; }
     .pt-toprow { justify-content: center; flex-wrap: wrap; }
     .pt-list li { text-align: left; }
   }
   /* Venue */
-  .pt-venue { grid-column: 1 / -1; display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 2.5rem; align-items: center; margin-top: 0.5rem; padding-top: 2rem; border-top: 1px solid var(--border-em); scroll-margin-top: 110px; }
-  .pt-venue img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 10px; box-shadow: 0 6px 24px rgba(8,24,72,0.16); }
-  .pt-venue h3 { font-size: 1.7rem; font-weight: 600; letter-spacing: -0.015em; margin: 0.4rem 0 0.4rem; color: var(--ink); }
-  .pt-venue p { color: var(--muted); font-size: 0.97rem; margin: 0 0 1.25rem; }
-  .pt-venue .pt-type { margin: 0; }
-  @media (max-width: 640px) { .pt-venue { grid-template-columns: 1fr; row-gap: 1.25rem; padding-top: 1.5rem; text-align: center; } .pt-venue img { max-width: 280px; margin: 0 auto; } .pt-when { white-space: normal; } }
+  @media (max-width: 640px) { .pt-when { white-space: normal; } }
 
   /* ── REGISTRATION ── */
   .reg-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 0.75rem; }
@@ -1128,7 +1129,7 @@
   <a class="nav-logo" href="#"><span class="nav-live"></span>eSPACE 2027</a>
   <ul class="nav-links">
     <li><a href="#top">Home</a></li>
-    <li><a class="nav-cta" href="#public-talk">Public Talk</a></li>
+    <li><a class="nav-cta" href="#public-talk">Evento Público</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#speakers">Speakers</a></li>
     <li><a class="nav-cta" href="#programme">Programme</a></li>
@@ -1183,8 +1184,8 @@
 
 <!-- PUBLIC TALK -->
 <section id="public-talk" class="reveal">
-  <p class="section-label">Charla pública gratuita</p>
-  <h2>Acompáñanos en la charla pública</h2>
+  <p class="section-label">Evento público gratuito</p>
+  <h2>Acompáñanos en el Evento Público Gratuito</h2>
   <div class="pt-card">
     <canvas id="pt-canvas" aria-hidden="true"></canvas>
     <div class="pt-left">
@@ -1192,39 +1193,45 @@
         <img src="astrosciences/images/juan-diego-soler-charla.jpg" alt="Juan Diego Soler sosteniendo su libro Historia del Universo Invisible" width="400" height="597" loading="lazy"/>
       </figure>
       <div class="pt-qr">
-        <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener"><img src="astrosciences/images/qr-public-talk.png" alt="Código QR para inscribirse a la charla" width="200" height="200" loading="lazy"/></a>
+        <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener"><img src="astrosciences/images/qr-public-talk.png" alt="Código QR para inscribirse al evento" width="200" height="200" loading="lazy"/></a>
         <span>Escanea para inscribirte</span>
       </div>
     </div>
     <div class="pt-main">
       <div class="pt-toprow">
-        <span class="pt-type">Charla de divulgación</span>
+        <span class="pt-type">Evento de divulgación científica</span>
         <span class="pt-badge">Acceso gratuito con registro previo</span>
       </div>
-      <h3>“Historia del Universo Invisible”</h3>
-      <p class="pt-speaker">A cargo de <a href="https://juandiegosoler.com" target="_blank" rel="noopener">Juan Diego Soler</a> · Departamento de Astronomía, Universidad de Viena, Austria</p>
-      <p class="pt-when">Jueves 7 de enero de 2027 · 18h00–19h30</p>
-      <p class="pt-where"><svg class="pt-pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <a href="#pt-venue">Teatro Gran Colombia · Ibarra, Ecuador</a></p>
-      <p class="pt-text">Como parte de eSPACE 2027, invitamos a toda la comunidad a esta charla de divulgación científica. La inscripción es gratuita.</p>
+      <p class="pt-when">Jueves 7 de enero de 2027 · 17h00–19h00</p>
+      <p class="pt-where"><svg class="pt-pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <a href="https://www.google.com/maps/search/?api=1&amp;query=0.3517119,-78.1168430" target="_blank" rel="noopener">Teatro Gran Colombia · Calle Gabriel García Moreno, Ibarra, Ecuador</a></p>
+      <p class="pt-text">Como parte de eSPACE 2027, invitamos a toda la comunidad a este evento de divulgación científica. El acceso es gratuito, con registro previo.</p>
+      <div class="pt-parts">
+        <div class="pt-part">
+          <span class="pt-num">1</span>
+          <div>
+            <h3>Pregunta a un/a Astrofísic@</h3>
+            <p class="pt-kind">Sesión interactiva con investigadores</p>
+            <p>Con Mikaela Carrasco (Yachay Tech), Nicolás Vásquez (EPN) y una profesora invitada por confirmar.</p>
+          </div>
+        </div>
+        <div class="pt-part">
+          <span class="pt-num">2</span>
+          <div>
+            <h3>“Historia del Universo Invisible”</h3>
+            <p class="pt-kind">Charla pública de <a href="https://juandiegosoler.com" target="_blank" rel="noopener">Juan Diego Soler</a> · Departamento de Astronomía, Universidad de Viena, Austria</p>
+            <p>Seguida de la presentación del libro, una conversación con el autor y preguntas del público.</p>
+          </div>
+        </div>
+      </div>
       <ul class="pt-list">
-        <li><span>→</span><span>La charla será en español</span></li>
-        <li><span>→</span><span>Abierta a todo público, no se requieren conocimientos previos</span></li>
-        <li><span>→</span><span>Espacio para preguntas al conferencista</span></li>
+        <li><span>→</span><span>El evento será en español</span></li>
+        <li><span>→</span><span>Abierto a todo público, no se requieren conocimientos previos</span></li>
       </ul>
       <div class="pt-cta">
         <div class="pt-actions">
           <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener" class="btn btn-primary">Inscríbete gratis →</a>
           <a href="https://juandiegosoler.com" target="_blank" rel="noopener" class="btn btn-outline">Sobre el divulgador →</a>
         </div>
-      </div>
-    </div>
-    <div class="pt-venue" id="pt-venue">
-      <img src="astrosciences/images/teatro-gran-colombia.jpg" alt="Interior del Teatro Gran Colombia, Ibarra" width="400" height="500" loading="lazy"/>
-      <div>
-        <p class="pt-type">Lugar</p>
-        <h3>Teatro Gran Colombia</h3>
-        <p>Calle Gabriel García Moreno, Ibarra, Imbabura, Ecuador</p>
-        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=0.3517119,-78.1168430" target="_blank" rel="noopener">Ver ubicación en Google Maps →</a>
       </div>
     </div>
   </div>
