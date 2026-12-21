@@ -640,6 +640,42 @@
     .flyer-actions { width: min(320px, 100%); }
   }
 
+  /* Public talk */
+  .pt-card { position: relative; display: flex; align-items: center; justify-content: center; gap: 3rem; margin-top: 2rem; padding: 2.25rem 2.5rem;
+    overflow: hidden; border: 2px solid var(--accent2); border-radius: 10px; box-shadow: 0 2px 10px rgba(8,24,72,0.05);
+    background: linear-gradient(160deg, #C8DCEF 0%, #D8E8F4 18%, #E4EEF8 38%, #EEF4FA 60%, #F6F9FC 100%); }
+  #pt-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .pt-card > *:not(canvas) { position: relative; z-index: 1; }
+  .pt-card > .pt-badge { position: absolute; }
+  #public-talk[data-lang="es"] .l-en, #public-talk[data-lang="en"] .l-es { display: none; }
+  .pt-lang { position: absolute; top: 0.9rem; left: 1rem; display: inline-flex; padding: 3px; border-radius: 100px; background: rgba(255,255,255,0.85); border: 1px solid var(--border-em); }
+  .pt-lbtn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; padding: 0.25rem 0.7rem; border: 0; border-radius: 100px; background: transparent; color: var(--accent); cursor: pointer; }
+  .pt-lbtn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .pt-card > .pt-lang { position: absolute; }
+  .pt-card { padding-top: 3.25rem; }
+  @media (max-width: 760px) { .pt-lang { left: 50%; transform: translateX(-50%); } .pt-card { padding-top: 4rem; } }
+  .pt-info { max-width: 560px; }
+  .pt-badge { position: absolute; top: 0.9rem; right: 1rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.25rem 0.75rem; border-radius: 100px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent2); }
+  .pt-type { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; color: var(--dim); text-transform: uppercase; margin-bottom: 0.5rem; }
+  .pt-info h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -0.015em; font-weight: 600; margin: 0 0 0.5rem; color: var(--ink); }
+  .pt-speaker { margin: 0 0 1rem; color: var(--muted); font-size: 0.95rem; }
+  .pt-speaker a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid var(--border-em); }
+  .pt-when { display: inline-block; font-family: var(--mono); font-size: 0.85rem; font-weight: 700; margin: 0 0 1rem; padding: 0.45rem 0.85rem; border-radius: 8px;
+    color: var(--gold); background: var(--gold-bg); border: 1px solid var(--gold-bdr); }
+  .pt-info p { color: var(--muted); font-size: 0.95rem; }
+  .pt-where { margin: -0.4rem 0 0.9rem; font-size: 0.95rem; font-weight: 600; }
+  .pt-pin { vertical-align: -3px; color: var(--accent2); margin-right: 0.15rem; }
+  .pt-where a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--border-em); }
+  .pt-list { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.3rem; text-align: left; }
+  .pt-list li { display: flex; gap: 0.6rem; font-size: 0.92rem; color: var(--muted); }
+  .pt-list li > span:first-child { color: var(--accent2); font-weight: 700; flex-shrink: 0; }
+  .pt-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+  .pt-qr { text-align: center; }
+  .pt-qr img { width: 200px; height: 200px; display: block; border-radius: 8px; border: 1px solid var(--border); background: #fff; padding: 6px; box-shadow: 0 4px 24px rgba(8,24,72,0.12); image-rendering: pixelated; }
+  .pt-qr span { display: block; margin-top: 0.75rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--dim); text-transform: uppercase; }
+  @media (max-width: 760px) { .pt-card { flex-direction: column; padding: 2rem 1.25rem 1.5rem; gap: 1.75rem; text-align: center; } .pt-actions { justify-content: center; } }
+
   /* ── REGISTRATION ── */
   .reg-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 0.75rem; }
   @media (max-width: 900px) { .reg-grid { grid-template-columns: 1fr 1fr; } }
@@ -1080,6 +1116,7 @@
   <a class="nav-logo" href="#"><span class="nav-live"></span>eSPACE 2027</a>
   <ul class="nav-links">
     <li><a href="#top">Home</a></li>
+    <li><a class="nav-cta" href="#public-talk">Public Talk</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#speakers">Speakers</a></li>
     <li><a href="#topics">Topics</a></li>
@@ -1131,6 +1168,45 @@
     <a href="#registration" class="btn btn-outline">Registration info</a>
   </div>
 </div>
+
+<hr class="divider"/>
+
+<!-- PUBLIC TALK -->
+<section id="public-talk" class="reveal" data-lang="es">
+  <p class="section-label"><span class="l-en">Free public talk</span><span class="l-es">Charla pública gratuita</span></p>
+  <h2><span class="l-en">Join our public talk</span><span class="l-es">Acompáñanos en la charla pública</span></h2>
+  <div class="pt-card">
+    <canvas id="pt-canvas" aria-hidden="true"></canvas>
+    <div class="pt-lang" role="group" aria-label="Language / Idioma">
+      <button type="button" class="pt-lbtn" data-set="en" aria-pressed="false">EN</button>
+      <button type="button" class="pt-lbtn" data-set="es" aria-pressed="true">ES</button>
+    </div>
+    <span class="pt-badge"><span class="l-en">Free admission</span><span class="l-es">Entrada libre</span></span>
+    <div class="pt-info">
+      <div class="pt-type"><span class="l-en">Public talk</span><span class="l-es">Charla de divulgación</span></div>
+      <h3>“Historia del Universo Invisible”</h3>
+      <p class="pt-speaker"><span class="l-en">By</span><span class="l-es">A cargo de</span> <a href="https://juandiegosoler.com" target="_blank" rel="noopener">Juan Diego Soler</a> · <span class="l-en">Department of Astronomy, University of Vienna, Austria</span><span class="l-es">Departamento de Astronomía, Universidad de Viena, Austria</span></p>
+      <p class="pt-when"><span class="l-en">Thursday 7 January 2027 · 18:00–19:30</span><span class="l-es">Jueves 7 de enero de 2027 · 18h00–19h30</span></p>
+      <p class="pt-where"><svg class="pt-pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <a href="https://www.google.com/maps/search/?api=1&query=Teatro+Gran+Colombia+Ibarra+Ecuador" target="_blank" rel="noopener">Teatro Gran Colombia · Ibarra, Ecuador</a></p>
+      <p class="l-en">As part of eSPACE 2027, the conference opens its doors to the local community. Registration is free but required.</p>
+      <p class="l-es">Como parte de eSPACE 2027, invitamos a toda la comunidad a esta charla de divulgación científica. La inscripción es gratuita.</p>
+      <ul class="pt-list">
+        <li><span>→</span><span class="l-en">Given in Spanish</span><span class="l-es">La charla será en español</span></li>
+        <li><span>→</span><span class="l-en">Open to all audiences, no prior knowledge needed</span><span class="l-es">Abierta a todo público, no se requieren conocimientos previos</span></li>
+        <li><span>→</span><span class="l-en">Book signing</span><span class="l-es">Habrá firma de libros</span></li>
+        <li><span>→</span><span class="l-en">Questions to the speaker</span><span class="l-es">Espacio para preguntas al conferencista</span></li>
+      </ul>
+      <div class="pt-actions">
+        <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener" class="btn btn-primary"><span class="l-en">Register for free →</span><span class="l-es">Inscríbete gratis →</span></a>
+        <a href="https://juandiegosoler.com" target="_blank" rel="noopener" class="btn btn-outline"><span class="l-en">About the speaker →</span><span class="l-es">Sobre el divulgador →</span></a>
+      </div>
+    </div>
+    <div class="pt-qr">
+      <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener"><img src="astrosciences/images/qr-public-talk.png" alt="QR code to register for the free public talk / Código QR para inscribirse" width="200" height="200" loading="lazy"/></a>
+      <span><span class="l-en">Scan to register</span><span class="l-es">Escanea para inscribirte</span></span>
+    </div>
+  </div>
+</section>
 
 <hr class="divider"/>
 
@@ -1497,7 +1573,7 @@
 <div class="pg-bar pg-meal"><span>Coffee break</span><span class=pg-bt>15:30–16:00</span></div>
 <details class="pg-flash" open><summary><span class="pg-time">16:00–16:21</span><strong>Poster flash talks</strong><span class="pg-sub">7 posters · 3 min each</span></summary><ol><li class="pg-fl" data-search="nixon ojeda cedeño universidad yachay tech, ecuador a parametrized post-einsteinian inspiral waveform with tensor polarizations and a massive scalar mode in the presence of matter"><span class="pg-ft">16:00</span><div><strong>Nixon Ojeda Cedeño</strong><em>Universidad Yachay Tech, Ecuador</em><span>A Parametrized Post-Einsteinian Inspiral Waveform with Tensor Polarizations and a Massive Scalar Mode in the Presence of Matter</span></div></li><li class="pg-fl" data-search="madelyn azogue trujillo universidad yachay tech, ecuador entanglement entropy evolution and the page curve in ads-schwarzschild black holes"><span class="pg-ft">16:03</span><div><strong>Madelyn Azogue Trujillo</strong><em>Universidad Yachay Tech, Ecuador</em><span>Entanglement Entropy Evolution and the Page Curve in AdS-Schwarzschild Black Holes</span></div></li><li class="pg-fl" data-search="katherine lucero morales escuela politécnica nacional, ecuador numerical reconstruction and algorithmic evaluation in inline digital holography under different coherence regimes"><span class="pg-ft">16:06</span><div><strong>Katherine Lucero Morales</strong><em>Escuela Politécnica Nacional, Ecuador</em><span>Numerical Reconstruction and Algorithmic Evaluation in Inline Digital Holography under Different Coherence Regimes</span></div></li><li class="pg-fl" data-search="andy garcía barcia universidad técnica de manabí, ecuador influence of initial symmetry on the ergodicity of a two-dimensional self-gravitating ring: a numerical simulation study"><span class="pg-ft">16:09</span><div><strong>Andy García Barcia</strong><em>Universidad Técnica de Manabí, Ecuador</em><span>Influence of Initial Symmetry on the Ergodicity of a Two-Dimensional Self-Gravitating Ring: A Numerical Simulation Study</span></div></li><li class="pg-fl" data-search="marvin jiménez peñafiel universidad yachay tech, ecuador latency–reliability tradeoffs in neural-ensemble surrogates for cosmological likelihood evaluation"><span class="pg-ft">16:12</span><div><strong>Marvin Jiménez Peñafiel</strong><em>Universidad Yachay Tech, Ecuador</em><span>Latency–Reliability Tradeoffs in Neural-Ensemble Surrogates for Cosmological Likelihood Evaluation</span></div></li><li class="pg-fl" data-search="misael collaguazo escuela politécnica nacional, ecuador calculation of the growth factor in structure formation theories with a yukawa interaction: comparison and constraints on various theoretical scenarios with an additional scalar field using observational growth-function data"><span class="pg-ft">16:15</span><div><strong>Misael Collaguazo</strong><em>Escuela Politécnica Nacional, Ecuador</em><span>Calculation of the Growth Factor in Structure Formation Theories with a Yukawa Interaction: Comparison and Constraints on Various Theoretical Scenarios with an Additional Scalar Field Using Observational Growth-Function Data</span></div></li><li class="pg-fl" data-search="henrry giovanni pabón carrillo universidad de antioquia, colombia analysis of the near-resonant toi-233 system using the line-by-line method and tess photometry"><span class="pg-ft">16:18</span><div><strong>Henrry Giovanni Pabón Carrillo</strong><em>Universidad de Antioquia, Colombia</em><span>Analysis of the Near-Resonant TOI-233 System Using the Line-by-Line Method and TESS Photometry</span></div></li></ol></details>
 <details class="pg-post"><summary><span class="pg-time">16:21–17:30</span><strong>Poster session III</strong><span class="pg-sub">27 posters · tap to see the list (flash slot shown on the left)</span></summary><ol><li class="pg-fl" data-search="anderson astudillo curay universidad de las fuerzas armadas espe, ecuador orbita x – deep sky: a computational platform for temporal analysis of astronomical data"><span class="pg-ft">Wed 12:13</span><div><strong>Anderson Astudillo Curay</strong><em>Universidad de las Fuerzas Armadas ESPE, Ecuador</em><span>ORBITA X – DEEP SKY: A Computational Platform for Temporal Analysis of Astronomical Data</span></div></li><li class="pg-fl" data-search="andy garcía barcia universidad técnica de manabí, ecuador influence of initial symmetry on the ergodicity of a two-dimensional self-gravitating ring: a numerical simulation study"><span class="pg-ft">Thu 16:09</span><div><strong>Andy García Barcia</strong><em>Universidad Técnica de Manabí, Ecuador</em><span>Influence of Initial Symmetry on the Ergodicity of a Two-Dimensional Self-Gravitating Ring: A Numerical Simulation Study</span></div></li><li class="pg-fl" data-search="ariana guerrón fuentes puce-icam, ecuador artificial gravity in space agriculture: multi-species seedling growth and viability under simulated moon and mars gravity"><span class="pg-ft">Mon 11:56</span><div><strong>Ariana Guerrón Fuentes</strong><em>PUCE-ICAM, Ecuador</em><span>Artificial Gravity in Space Agriculture: Multi-Species Seedling Growth and Viability under Simulated Moon and Mars Gravity</span></div></li><li class="pg-fl" data-search="ariel barrigas barrigas universidad de las fuerzas armadas espe, ecuador an open-access space-based climate intelligence framework for agricultural resilience in the ecuadorian andes."><span class="pg-ft">Mon 11:50</span><div><strong>Ariel Barrigas Barrigas</strong><em>Universidad de las Fuerzas Armadas ESPE, Ecuador</em><span>An Open-Access Space-Based Climate Intelligence Framework for Agricultural Resilience in the Ecuadorian Andes.</span></div></li><li class="pg-fl" data-search="bayron valle escuela superior politécnica de chimborazo, ecuador comparative analysis of stellar populations in the gamma-ray environments of the cygnus loop and m74 using gaia dr3"><span class="pg-ft">Tue 12:14</span><div><strong>Bayron Valle</strong><em>Escuela Superior Politécnica de Chimborazo, Ecuador</em><span>Comparative Analysis of Stellar Populations in the Gamma-Ray Environments of the Cygnus Loop and M74 Using Gaia DR3</span></div></li><li class="pg-fl" data-search="brian veloz paredes escuela politécnica nacional, ecuador magnetohydrodynamic modeling of atmospheric interactions across the equatorial andes"><span class="pg-ft">Mon 12:05</span><div><strong>Brian Veloz Paredes</strong><em>Escuela Politécnica Nacional, Ecuador</em><span>Magnetohydrodynamic Modeling of Atmospheric Interactions across the Equatorial Andes</span></div></li><li class="pg-fl" data-search="bryan cárdenas caisaguano escuela politécnica nacional, ecuador comparing gas phases around small- and large-scale cosmic filaments at z = 2 in the illustristng simulation"><span class="pg-ft">Wed 12:19</span><div><strong>Bryan Cárdenas Caisaguano</strong><em>Escuela Politécnica Nacional, Ecuador</em><span>Comparing gas phases around small- and large-scale cosmic filaments at z = 2 in the IllustrisTNG simulation</span></div></li><li class="pg-fl" data-search="francisco puente torres pontificia universidad católica de chile, chile glioma segmentation from routine clinical t1-weighted mri alone: validation against radiologist annotations"><span class="pg-ft">Mon 12:08</span><div><strong>Francisco Puente Torres</strong><em>Pontificia Universidad Católica de Chile, Chile</em><span>Glioma Segmentation from Routine Clinical T1-weighted MRI Alone: Validation Against Radiologist Annotations</span></div></li><li class="pg-fl" data-search="henrry giovanni pabón carrillo universidad de antioquia, colombia analysis of the near-resonant toi-233 system using the line-by-line method and tess photometry"><span class="pg-ft">Thu 16:18</span><div><strong>Henrry Giovanni Pabón Carrillo</strong><em>Universidad de Antioquia, Colombia</em><span>Analysis of the Near-Resonant TOI-233 System Using the Line-by-Line Method and TESS Photometry</span></div></li><li class="pg-fl" data-search="iván fierro universidad yachay tech, ecuador gradient- and fourier-based methods for shock detection in supersonic magnetohydrodynamic turbulence"><span class="pg-ft">Wed 12:22</span><div><strong>Iván Fierro</strong><em>Universidad Yachay Tech, Ecuador</em><span>Gradient- and Fourier-based Methods for Shock Detection in Supersonic Magnetohydrodynamic Turbulence</span></div></li><li class="pg-fl" data-search="iván mafla bolaños universidad internacional de la rioja, spain from eclipse degeneracies to joint posteriors: multi-fidelity inference for eclipsing binaries"><span class="pg-ft">Tue 12:20</span><div><strong>Iván Mafla Bolaños</strong><em>Universidad Internacional de La Rioja, Spain</em><span>From Eclipse Degeneracies to Joint Posteriors: Multi-Fidelity Inference for Eclipsing Binaries</span></div></li><li class="pg-fl" data-search="jerson chunez yugsi universidad yachay tech, ecuador thermal instabilities and explicit thermal conduction in pluto."><span class="pg-ft">Tue 12:23</span><div><strong>Jerson Chunez Yugsi</strong><em>Universidad Yachay Tech, Ecuador</em><span>Thermal Instabilities and Explicit Thermal Conduction in PLUTO.</span></div></li><li class="pg-fl" data-search="josé garcía universidad técnica de manabí, ecuador statistical characterization of stellar population in the vela pulsar neighborhood in gamma-ray source environments"><span class="pg-ft">Tue 12:17</span><div><strong>José García</strong><em>Universidad Técnica de Manabí, Ecuador</em><span>Statistical Characterization of Stellar Population in the Vela Pulsar Neighborhood in Gamma-Ray Source Environments</span></div></li><li class="pg-fl" data-search="josé navas núñez universidad san francisco de quito, ecuador directional geomagnetic shielding at quito: igrf-14 versus the dipole approximation and its imprint on the cosmic-ray muon flux"><span class="pg-ft">Mon 12:02</span><div><strong>José Navas Núñez</strong><em>Universidad San Francisco de Quito, Ecuador</em><span>Directional geomagnetic shielding at Quito: IGRF-14 versus the dipole approximation and its imprint on the cosmic-ray muon flux</span></div></li><li class="pg-fl" data-search="katherine lucero morales escuela politécnica nacional, ecuador numerical reconstruction and algorithmic evaluation in inline digital holography under different coherence regimes"><span class="pg-ft">Thu 16:06</span><div><strong>Katherine Lucero Morales</strong><em>Escuela Politécnica Nacional, Ecuador</em><span>Numerical Reconstruction and Algorithmic Evaluation in Inline Digital Holography under Different Coherence Regimes</span></div></li><li class="pg-fl" data-search="kelvin cruz montoya universidad nacional autónoma de honduras, honduras stellar flybys as a possible origin of primordial star-disk misalignments"><span class="pg-ft">Tue 12:05</span><div><strong>Kelvin Cruz Montoya</strong><em>Universidad Nacional Autónoma de Honduras, Honduras</em><span>Stellar Flybys as a Possible Origin of Primordial Star-Disk Misalignments</span></div></li><li class="pg-fl" data-search="luis lópez pérez universidad de san carlos de guatemala, guatemala determining physical properties of brown dwarfs using multi-observatory data"><span class="pg-ft">Tue 12:11</span><div><strong>Luis López Pérez</strong><em>Universidad de San Carlos de Guatemala, Guatemala</em><span>Determining Physical Properties of Brown Dwarfs Using Multi-Observatory Data</span></div></li><li class="pg-fl" data-search="madelyn azogue trujillo universidad yachay tech, ecuador entanglement entropy evolution and the page curve in ads-schwarzschild black holes"><span class="pg-ft">Thu 16:03</span><div><strong>Madelyn Azogue Trujillo</strong><em>Universidad Yachay Tech, Ecuador</em><span>Entanglement Entropy Evolution and the Page Curve in AdS-Schwarzschild Black Holes</span></div></li><li class="pg-fl" data-search="marvin jiménez peñafiel universidad yachay tech, ecuador latency–reliability tradeoffs in neural-ensemble surrogates for cosmological likelihood evaluation"><span class="pg-ft">Thu 16:12</span><div><strong>Marvin Jiménez Peñafiel</strong><em>Universidad Yachay Tech, Ecuador</em><span>Latency–Reliability Tradeoffs in Neural-Ensemble Surrogates for Cosmological Likelihood Evaluation</span></div></li><li class="pg-fl" data-search="mauro rodríguez choez universidad técnica de manabí, ecuador analysis of the stellar environment and circumstellar medium of cassiopeia a with gaia dr3 data"><span class="pg-ft">Tue 12:08</span><div><strong>Mauro Rodríguez Choez</strong><em>Universidad Técnica de Manabí, Ecuador</em><span>Analysis of the Stellar Environment and Circumstellar Medium of Cassiopeia A with Gaia DR3 Data</span></div></li><li class="pg-fl" data-search="milenka guerrero escuela politécnica nacional, ecuador the development of the space sector in latin america: from national frameworks to regional integration"><span class="pg-ft">Mon 12:11</span><div><strong>Milenka Guerrero</strong><em>Escuela Politécnica Nacional, Ecuador</em><span>The Development of the Space Sector in Latin America: From National Frameworks to Regional Integration</span></div></li><li class="pg-fl" data-search="misael collaguazo escuela politécnica nacional, ecuador calculation of the growth factor in structure formation theories with a yukawa interaction: comparison and constraints on various theoretical scenarios with an additional scalar field using observational growth-function data"><span class="pg-ft">Thu 16:15</span><div><strong>Misael Collaguazo</strong><em>Escuela Politécnica Nacional, Ecuador</em><span>Calculation of the Growth Factor in Structure Formation Theories with a Yukawa Interaction: Comparison and Constraints on Various Theoretical Scenarios with an Additional Scalar Field Using Observational Growth-Function Data</span></div></li><li class="pg-fl" data-search="mishell inlago bautista universidad estatal de milagro, ecuador connections in orbit — space science facts as conversation starters"><span class="pg-ft">Mon 11:59</span><div><strong>Mishell Inlago Bautista</strong><em>Universidad Estatal de Milagro, Ecuador</em><span>Connections in Orbit — Space Science Facts as Conversation Starters</span></div></li><li class="pg-fl" data-search="nixon ojeda cedeño universidad yachay tech, ecuador a parametrized post-einsteinian inspiral waveform with tensor polarizations and a massive scalar mode in the presence of matter"><span class="pg-ft">Thu 16:00</span><div><strong>Nixon Ojeda Cedeño</strong><em>Universidad Yachay Tech, Ecuador</em><span>A Parametrized Post-Einsteinian Inspiral Waveform with Tensor Polarizations and a Massive Scalar Mode in the Presence of Matter</span></div></li><li class="pg-fl" data-search="robert chicaiza cujano universidad de las fuerzas armadas espe, ecuador viper: an earth observation model to assess andean agroecosystem resilience and guide crop rotation"><span class="pg-ft">Mon 11:53</span><div><strong>Robert Chicaiza Cujano</strong><em>Universidad de las Fuerzas Armadas ESPE, Ecuador</em><span>VIPER: An Earth Observation Model to Assess Andean Agroecosystem Resilience and Guide Crop Rotation</span></div></li><li class="pg-fl" data-search="sofia goglia universidad san francisco de quito, ecuador supermassive black holes in nearby massive galaxies"><span class="pg-ft">Wed 12:16</span><div><strong>Sofia Goglia</strong><em>Universidad San Francisco de Quito, Ecuador</em><span>Supermassive black holes in Nearby Massive Galaxies</span></div></li><li class="pg-fl" data-search="ángel salazar guamán universidad yachay tech, ecuador modelling the dynamics of hi dynamics of arp86 and the ngc 477 galaxy field"><span class="pg-ft">Wed 12:10</span><div><strong>Ángel Salazar Guamán</strong><em>Universidad Yachay Tech, Ecuador</em><span>Modelling the dynamics of HI Dynamics of Arp86 and the NGC 477 Galaxy Field</span></div></li></ol></details>
-<div class="pg-bar pg-public"><span>Public talk · Juan Diego Soler</span><span class=pg-bt>18:00–19:30</span></div><div class="pg-pn"><button class="pg-nav" data-go="wed">← Wednesday</button><button class="pg-nav" data-go="fri">Friday →</button></div></div><div class="pg-panel" role="tabpanel" id="pg-fri" aria-labelledby="pgt-fri" hidden><div class="pg-dayhead"><h3>Friday</h3><span>8 Jan 2027</span></div><h3 class="pg-sess">Session 1<span>Chair: Clara Rojas</span></h3>
+<div class="pg-bar pg-public"><span>Public talk · Juan Diego Soler · Teatro Gran Colombia, Ibarra</span><span class=pg-bt>18:00–19:30</span></div><div class="pg-pn"><button class="pg-nav" data-go="wed">← Wednesday</button><button class="pg-nav" data-go="fri">Friday →</button></div></div><div class="pg-panel" role="tabpanel" id="pg-fri" aria-labelledby="pgt-fri" hidden><div class="pg-dayhead"><h3>Friday</h3><span>8 Jan 2027</span></div><h3 class="pg-sess">Session 1<span>Chair: Clara Rojas</span></h3>
 <article class="pg-card pg-gold" data-track="tp" data-search="helga dénes universidad san francisco de quito, ecuador space front - usfq &amp; radio astronomy in education" data-day="Friday" data-time="08:30"><div class="pg-row"><span class="pg-time">08:30–08:50</span><span class="pg-dur">15+5</span></div><h4 class="pg-name">Helga Dénes</h4><p class="pg-aff">Universidad San Francisco de Quito, Ecuador</p><p class="pg-title">Space Front - USFQ &amp; Radio Astronomy in Education</p><span class="pg-tag pg-t-tp">Theoretical physics &amp; cosmology</span></article>
 <article class="pg-card" data-track="ap" data-search="henrry giovanni pabón carrillo universidad de antioquia, colombia analysis of the near-resonant toi-233 system using the line-by-line method and tess photometry" data-day="Friday" data-time="08:50"><div class="pg-row"><span class="pg-time">08:50–09:05</span><span class="pg-dur">10+5</span></div><h4 class="pg-name">Henrry Giovanni Pabón Carrillo</h4><p class="pg-aff">Universidad de Antioquia, Colombia</p><p class="pg-title">Analysis of the Near-Resonant TOI-233 System Using the Line-by-Line Method and TESS Photometry</p><span class="pg-tag pg-t-ap">Astrophysics &amp; plasma modelling</span></article>
 <article class="pg-card" data-track="cp" data-search="iván mafla bolaños universidad internacional de la rioja, spain anomaly ranking in rubin alert data with isolation forest and a recurrent autoencoder" data-day="Friday" data-time="09:05"><div class="pg-row"><span class="pg-time">09:05–09:25</span><span class="pg-dur">15+5</span></div><h4 class="pg-name">Iván Mafla Bolaños</h4><p class="pg-aff">Universidad Internacional de La Rioja, Spain</p><p class="pg-title">Anomaly Ranking in Rubin Alert Data with Isolation Forest and a Recurrent Autoencoder</p><span class="pg-tag pg-t-cp">Computational physics &amp; AI</span></article>
@@ -3096,6 +3172,97 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       if (e.name !== 'AbortError') copyLink();
     }
   });
+})();
+</script>
+<script>
+// Public-talk card background: same sky as the hero (drifting stars, soft nebula glows, orbiting planets around the QR, shooting stars)
+(function () {
+  const cv = document.getElementById('pt-canvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'), card = cv.parentElement, qr = card.querySelector('.pt-qr img');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, dpr = 1, stars = [], orbits = [], shooter = null, running = false, last = 0, cx = 0, cy = 0;
+  function build() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(cv.offsetWidth * dpr), h = Math.round(cv.offsetHeight * dpr);
+    if (w < 2 || h < 2) return;
+    W = cv.width = w; H = cv.height = h;
+    const c = card.getBoundingClientRect(), q = qr.getBoundingClientRect();
+    cx = (q.left + q.width / 2 - c.left) * dpr; cy = (q.top + q.height / 2 - c.top) * dpr;
+    const sc = Math.max(0.5, Math.min(1.3, W / dpr / 900)) * dpr, tilt = 0.26;
+    const prev = orbits.map(o => o.a);
+    orbits = [
+      { rx: 150*sc, ry: 48*sc,  a: 0.0, d: 0.0092, r: 3.4*dpr, rgb: '5,80,160' },
+      { rx: 230*sc, ry: 74*sc,  a: 2.2, d: 0.0056, r: 2.7*dpr, rgb: '10,122,92' },
+      { rx: 320*sc, ry: 103*sc, a: 4.7, d: 0.0033, r: 2.1*dpr, rgb: '184,120,0' },
+      { rx: 420*sc, ry: 135*sc, a: 1.1, d: 0.0020, r: 3.8*dpr, rgb: '72,64,150' },
+    ].map((o, i) => (o.tilt = tilt, o.a = prev[i] ?? o.a, o));
+    const n = Math.round(W * H / (dpr * dpr) / 4200);
+    stars = Array.from({ length: n }, () => {
+      const b = Math.random() < 0.12;
+      return { u: Math.random(), v: Math.random(), r: (b ? Math.random() * 1.4 + 1 : Math.random() * 0.9 + 0.3) * dpr,
+        al: b ? Math.random() * 0.28 + 0.2 : Math.random() * 0.14 + 0.05, ph: Math.random() * 6.28, sp: Math.random() * 0.0014 + 0.0004,
+        dx: (Math.random() - 0.5) * 0.00004, dy: (Math.random() - 0.5) * 0.00003 };
+    });
+    draw(0);
+  }
+  function glow(x, y, r, rgb, a) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.5, `rgba(${rgb},${a * 0.4})`); g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function pos(o) {
+    const ex = Math.cos(o.a) * o.rx, ey = Math.sin(o.a) * o.ry;
+    return { x: cx + ex * Math.cos(o.tilt) - ey * Math.sin(o.tilt), y: cy + ex * Math.sin(o.tilt) + ey * Math.cos(o.tilt) };
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    const R = Math.max(W, H), dr = Math.sin(t * 0.00008) * 0.03;
+    glow((0.15 + dr) * W, 0.3 * H, 0.42 * R, '5,80,160', 0.085);
+    glow((0.88 - dr) * W, 0.7 * H, 0.38 * R, '10,122,92', 0.06);
+    glow(0.60 * W, (0.1 + dr) * H, 0.30 * R, '184,120,0', 0.05);
+    stars.forEach(s => {
+      s.u = (s.u + s.dx * 16 + 1) % 1; s.v = (s.v + s.dy * 16 + 1) % 1;
+      const a = s.al * (0.6 + 0.4 * Math.sin(t * s.sp * 16 + s.ph));
+      ctx.fillStyle = `rgba(5,50,120,${a})`; ctx.beginPath(); ctx.arc(s.u * W, s.v * H, Math.max(s.r, 0.8), 0, 6.283); ctx.fill();
+    });
+    orbits.forEach(o => {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(o.tilt);
+      ctx.strokeStyle = `rgba(${o.rgb},0.14)`; ctx.lineWidth = Math.max(dpr, 1);
+      ctx.beginPath(); ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, 6.283); ctx.stroke(); ctx.restore();
+      const p = pos(o), g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, o.r * 5.5);
+      g.addColorStop(0, `rgba(${o.rgb},0.32)`); g.addColorStop(1, `rgba(${o.rgb},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, o.r * 5.5, 0, 6.283); ctx.fill();
+      ctx.fillStyle = `rgba(${o.rgb},0.8)`; ctx.beginPath(); ctx.arc(p.x, p.y, o.r, 0, 6.283); ctx.fill();
+    });
+    if (shooter) {
+      const s = shooter, x = s.x, y = s.y, L = 90 * dpr;
+      const g = ctx.createLinearGradient(x, y, x - Math.cos(s.an) * L, y - Math.sin(s.an) * L);
+      g.addColorStop(0, `rgba(5,80,160,${0.5 * s.life})`); g.addColorStop(1, 'rgba(5,80,160,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.4 * dpr; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - Math.cos(s.an) * L, y - Math.sin(s.an) * L); ctx.stroke();
+    }
+  }
+  function frame(t) {
+    if (!running) return;
+    const dt = Math.min((t - last) / 16.67, 3); last = t;
+    orbits.forEach(o => { o.a += o.d * dt; });
+    if (!shooter && Math.random() < 0.004 * dt) shooter = { x: Math.random() * W * 0.6, y: Math.random() * H * 0.4, an: 0.5 + Math.random() * 0.4, life: 1 };
+    if (shooter) { shooter.x += Math.cos(shooter.an) * 7 * dpr * dt; shooter.y += Math.sin(shooter.an) * 7 * dpr * dt; shooter.life -= 0.016 * dt; if (shooter.life <= 0) shooter = null; }
+    draw(t); requestAnimationFrame(frame);
+  }
+  function setRun(on) { if (on && !running && !reduce.matches) { running = true; last = performance.now(); requestAnimationFrame(frame); } else if (!on) running = false; }
+  new ResizeObserver(build).observe(card);
+  new IntersectionObserver(e => setRun(e[0].isIntersecting), { threshold: 0.05 }).observe(card);
+  build();
+})();
+</script>
+<script>
+(function () {
+  const sec = document.getElementById('public-talk'); if (!sec) return;
+  const btns = sec.querySelectorAll('.pt-lbtn');
+  function set(l) { sec.dataset.lang = l; sec.lang = l; btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l)); try { localStorage.setItem('pt-lang', l); } catch (e) {} }
+  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.set)));
+  let saved = null; try { saved = localStorage.getItem('pt-lang'); } catch (e) {}
+  set(saved === 'en' || saved === 'es' ? saved : 'es');
 })();
 </script>
 </body>
