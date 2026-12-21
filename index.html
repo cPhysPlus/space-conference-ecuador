@@ -641,40 +641,51 @@
   }
 
   /* Public talk */
-  .pt-card { position: relative; display: flex; align-items: center; justify-content: center; gap: 3rem; margin-top: 2rem; padding: 2.25rem 2.5rem;
-    overflow: hidden; border: 2px solid var(--accent2); border-radius: 10px; box-shadow: 0 2px 10px rgba(8,24,72,0.05);
-    background: linear-gradient(160deg, #C8DCEF 0%, #D8E8F4 18%, #E4EEF8 38%, #EEF4FA 60%, #F6F9FC 100%); }
+  .pt-card { position: relative; overflow: hidden; margin-top: 2rem; padding: 2.5rem; border: 2px solid var(--accent2); border-radius: 10px; box-shadow: 0 2px 10px rgba(8,24,72,0.05);
+    background: linear-gradient(160deg, #C8DCEF 0%, #D8E8F4 18%, #E4EEF8 38%, #EEF4FA 60%, #F6F9FC 100%);
+    display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 2.5rem; align-items: start; }
   #pt-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
   .pt-card > *:not(canvas) { position: relative; z-index: 1; }
-  .pt-card > .pt-badge { position: absolute; }
-  #public-talk[data-lang="es"] .l-en, #public-talk[data-lang="en"] .l-es { display: none; }
-  .pt-lang { position: absolute; top: 0.9rem; left: 1rem; display: inline-flex; padding: 3px; border-radius: 100px; background: rgba(255,255,255,0.85); border: 1px solid var(--border-em); }
-  .pt-lbtn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; padding: 0.25rem 0.7rem; border: 0; border-radius: 100px; background: transparent; color: var(--accent); cursor: pointer; }
-  .pt-lbtn[aria-pressed="true"] { background: var(--accent); color: #fff; }
-  .pt-card > .pt-lang { position: absolute; }
-  .pt-card { padding-top: 3.25rem; }
-  @media (max-width: 760px) { .pt-lang { left: 50%; transform: translateX(-50%); } .pt-card { padding-top: 4rem; } }
-  .pt-info { max-width: 560px; }
-  .pt-badge { position: absolute; top: 0.9rem; right: 1rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 0.25rem 0.75rem; border-radius: 100px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent2); }
-  .pt-type { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; color: var(--dim); text-transform: uppercase; margin-bottom: 0.5rem; }
-  .pt-info h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -0.015em; font-weight: 600; margin: 0 0 0.5rem; color: var(--ink); }
-  .pt-speaker { margin: 0 0 1rem; color: var(--muted); font-size: 0.95rem; }
+  .pt-photo { margin: 0; }
+  .pt-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; display: block; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(8,24,72,0.16); }
+  .pt-toprow { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+  .pt-type { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; color: var(--dim); text-transform: uppercase; margin: 0; }
+  .pt-badge { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 100px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent2); white-space: nowrap; }
+  .pt-main h3 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.12; letter-spacing: -0.015em; font-weight: 600; margin: 0 0 0.6rem; color: var(--ink); }
+  .pt-speaker { color: var(--muted); font-size: 0.98rem; margin: 0 0 1.1rem; }
   .pt-speaker a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid var(--border-em); }
-  .pt-when { display: inline-block; font-family: var(--mono); font-size: 0.85rem; font-weight: 700; margin: 0 0 1rem; padding: 0.45rem 0.85rem; border-radius: 8px;
-    color: var(--gold); background: var(--gold-bg); border: 1px solid var(--gold-bdr); }
-  .pt-info p { color: var(--muted); font-size: 0.95rem; }
-  .pt-where { margin: -0.4rem 0 0.9rem; font-size: 0.95rem; font-weight: 600; }
-  .pt-pin { vertical-align: -3px; color: var(--accent2); margin-right: 0.15rem; }
+  .pt-when { display: inline-block; font-family: var(--mono); font-size: 0.88rem; font-weight: 700; margin: 0 0 0.75rem; padding: 0.5rem 0.9rem; border-radius: 8px; color: var(--gold); background: var(--gold-bg); border: 1px solid var(--gold-bdr); }
+  .pt-where { margin: 0 0 1.1rem; font-size: 0.95rem; font-weight: 600; }
   .pt-where a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--border-em); }
-  .pt-list { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.3rem; text-align: left; }
-  .pt-list li { display: flex; gap: 0.6rem; font-size: 0.92rem; color: var(--muted); }
+  .pt-pin { vertical-align: -3px; color: var(--accent2); margin-right: 0.15rem; }
+  .pt-text { color: var(--muted); font-size: 0.97rem; margin: 0 0 0.9rem; }
+  .pt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  .pt-list li { display: flex; gap: 0.6rem; font-size: 0.95rem; color: var(--muted); }
   .pt-list li > span:first-child { color: var(--accent2); font-weight: 700; flex-shrink: 0; }
-  .pt-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
-  .pt-qr { text-align: center; }
-  .pt-qr img { width: 200px; height: 200px; display: block; border-radius: 8px; border: 1px solid var(--border); background: #fff; padding: 6px; box-shadow: 0 4px 24px rgba(8,24,72,0.12); image-rendering: pixelated; }
-  .pt-qr span { display: block; margin-top: 0.75rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--dim); text-transform: uppercase; }
-  @media (max-width: 760px) { .pt-card { flex-direction: column; padding: 2rem 1.25rem 1.5rem; gap: 1.75rem; text-align: center; } .pt-actions { justify-content: center; } }
+  .pt-left { display: flex; flex-direction: column; gap: 1rem; }
+  .pt-cta { margin-top: 1.5rem; }
+  .pt-qr { text-align: center; padding: 1rem; background: rgba(255,255,255,0.78); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(8,24,72,0.06); }
+  .pt-qr img { width: 100%; max-width: 170px; height: auto; aspect-ratio: 1; display: block; margin: 0 auto; image-rendering: pixelated; }
+  .pt-qr span { display: block; margin-top: 0.6rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--dim); text-transform: uppercase; }
+  .pt-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  @media (max-width: 760px) {
+    .pt-card { grid-template-columns: 1fr; row-gap: 1.75rem; padding: 1.5rem 1.25rem; }
+    .pt-left { display: contents; }
+    .pt-photo { order: 1; max-width: 300px; margin: 0 auto; width: 100%; }
+    .pt-main { order: 2; }
+    .pt-qr { order: 3; max-width: 300px; margin: 0 auto; width: 100%; }
+    .pt-actions { justify-content: center; }
+    .pt-main { text-align: center; }
+    .pt-toprow { justify-content: center; flex-wrap: wrap; }
+    .pt-list li { text-align: left; }
+  }
+  /* Venue */
+  .pt-venue { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 2.25rem; align-items: center; margin-top: 1.75rem; padding: 1.75rem 2.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 10px rgba(8,24,72,0.05); scroll-margin-top: 110px; }
+  .pt-venue img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 10px; box-shadow: 0 6px 24px rgba(8,24,72,0.16); }
+  .pt-venue h3 { font-size: 1.7rem; font-weight: 600; letter-spacing: -0.015em; margin: 0.4rem 0 0.4rem; color: var(--ink); }
+  .pt-venue p { color: var(--muted); font-size: 0.97rem; margin: 0 0 1.25rem; }
+  .pt-venue .pt-type { margin: 0; }
+  @media (max-width: 640px) { .pt-venue { grid-template-columns: 1fr; padding: 1.5rem 1.25rem; text-align: center; } .pt-venue img { max-width: 280px; margin: 0 auto; } .pt-when { white-space: normal; } }
 
   /* ── REGISTRATION ── */
   .reg-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 0.75rem; }
@@ -1172,38 +1183,52 @@
 <hr class="divider"/>
 
 <!-- PUBLIC TALK -->
-<section id="public-talk" class="reveal" data-lang="es">
-  <p class="section-label"><span class="l-en">Free public talk</span><span class="l-es">Charla pública gratuita</span></p>
-  <h2><span class="l-en">Join our public talk</span><span class="l-es">Acompáñanos en la charla pública</span></h2>
+<section id="public-talk" class="reveal">
+  <p class="section-label">Charla pública gratuita</p>
+  <h2>Acompáñanos en la charla pública</h2>
   <div class="pt-card">
     <canvas id="pt-canvas" aria-hidden="true"></canvas>
-    <div class="pt-lang" role="group" aria-label="Language / Idioma">
-      <button type="button" class="pt-lbtn" data-set="en" aria-pressed="false">EN</button>
-      <button type="button" class="pt-lbtn" data-set="es" aria-pressed="true">ES</button>
-    </div>
-    <span class="pt-badge"><span class="l-en">Free admission</span><span class="l-es">Entrada libre</span></span>
-    <div class="pt-info">
-      <div class="pt-type"><span class="l-en">Public talk</span><span class="l-es">Charla de divulgación</span></div>
-      <h3>“Historia del Universo Invisible”</h3>
-      <p class="pt-speaker"><span class="l-en">By</span><span class="l-es">A cargo de</span> <a href="https://juandiegosoler.com" target="_blank" rel="noopener">Juan Diego Soler</a> · <span class="l-en">Department of Astronomy, University of Vienna, Austria</span><span class="l-es">Departamento de Astronomía, Universidad de Viena, Austria</span></p>
-      <p class="pt-when"><span class="l-en">Thursday 7 January 2027 · 18:00–19:30</span><span class="l-es">Jueves 7 de enero de 2027 · 18h00–19h30</span></p>
-      <p class="pt-where"><svg class="pt-pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <a href="https://www.google.com/maps/search/?api=1&query=Teatro+Gran+Colombia+Ibarra+Ecuador" target="_blank" rel="noopener">Teatro Gran Colombia · Ibarra, Ecuador</a></p>
-      <p class="l-en">As part of eSPACE 2027, the conference opens its doors to the local community. Registration is free but required.</p>
-      <p class="l-es">Como parte de eSPACE 2027, invitamos a toda la comunidad a esta charla de divulgación científica. La inscripción es gratuita.</p>
-      <ul class="pt-list">
-        <li><span>→</span><span class="l-en">Given in Spanish</span><span class="l-es">La charla será en español</span></li>
-        <li><span>→</span><span class="l-en">Open to all audiences, no prior knowledge needed</span><span class="l-es">Abierta a todo público, no se requieren conocimientos previos</span></li>
-        <li><span>→</span><span class="l-en">Book signing</span><span class="l-es">Habrá firma de libros</span></li>
-        <li><span>→</span><span class="l-en">Questions to the speaker</span><span class="l-es">Espacio para preguntas al conferencista</span></li>
-      </ul>
-      <div class="pt-actions">
-        <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener" class="btn btn-primary"><span class="l-en">Register for free →</span><span class="l-es">Inscríbete gratis →</span></a>
-        <a href="https://juandiegosoler.com" target="_blank" rel="noopener" class="btn btn-outline"><span class="l-en">About the speaker →</span><span class="l-es">Sobre el divulgador →</span></a>
+    <div class="pt-left">
+      <figure class="pt-photo">
+        <img src="astrosciences/images/juan-diego-soler-charla.jpg" alt="Juan Diego Soler sosteniendo su libro Historia del Universo Invisible" width="400" height="597" loading="lazy"/>
+      </figure>
+      <div class="pt-qr">
+        <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener"><img src="astrosciences/images/qr-public-talk.png" alt="Código QR para inscribirse a la charla" width="200" height="200" loading="lazy"/></a>
+        <span>Escanea para inscribirte</span>
       </div>
     </div>
-    <div class="pt-qr">
-      <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener"><img src="astrosciences/images/qr-public-talk.png" alt="QR code to register for the free public talk / Código QR para inscribirse" width="200" height="200" loading="lazy"/></a>
-      <span><span class="l-en">Scan to register</span><span class="l-es">Escanea para inscribirte</span></span>
+    <div class="pt-main">
+      <div class="pt-toprow">
+        <span class="pt-type">Charla de divulgación</span>
+        <span class="pt-badge">Entrada libre</span>
+      </div>
+      <h3>“Historia del Universo Invisible”</h3>
+      <p class="pt-speaker">A cargo de <a href="https://juandiegosoler.com" target="_blank" rel="noopener">Juan Diego Soler</a> · Departamento de Astronomía, Universidad de Viena, Austria</p>
+      <p class="pt-when">Jueves 7 de enero de 2027 · 18h00–19h30</p>
+      <p class="pt-where"><svg class="pt-pin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <a href="#pt-venue">Teatro Gran Colombia · Ibarra, Ecuador</a></p>
+      <p class="pt-text">Como parte de eSPACE 2027, invitamos a toda la comunidad a esta charla de divulgación científica. La inscripción es gratuita.</p>
+      <ul class="pt-list">
+        <li><span>→</span><span>La charla será en español</span></li>
+        <li><span>→</span><span>Abierta a todo público, no se requieren conocimientos previos</span></li>
+        <li><span>→</span><span>Habrá firma de libros</span></li>
+        <li><span>→</span><span>Espacio para preguntas al conferencista</span></li>
+      </ul>
+      <div class="pt-cta">
+        <div class="pt-actions">
+          <a href="https://forms.gle/9SvVcynsw7ioscf47" target="_blank" rel="noopener" class="btn btn-primary">Inscríbete gratis →</a>
+          <a href="https://juandiegosoler.com" target="_blank" rel="noopener" class="btn btn-outline">Sobre el divulgador →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pt-venue" id="pt-venue">
+    <img src="astrosciences/images/teatro-gran-colombia.jpg" alt="Interior del Teatro Gran Colombia, Ibarra" width="400" height="500" loading="lazy"/>
+    <div>
+      <p class="pt-type">Lugar</p>
+      <h3>Teatro Gran Colombia</h3>
+      <p>Calle Gabriel García Moreno, Ibarra, Imbabura, Ecuador</p>
+      <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=0.3517119,-78.1168430" target="_blank" rel="noopener">Ver ubicación en Google Maps →</a>
     </div>
   </div>
 </section>
@@ -3253,16 +3278,6 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   new ResizeObserver(build).observe(card);
   new IntersectionObserver(e => setRun(e[0].isIntersecting), { threshold: 0.05 }).observe(card);
   build();
-})();
-</script>
-<script>
-(function () {
-  const sec = document.getElementById('public-talk'); if (!sec) return;
-  const btns = sec.querySelectorAll('.pt-lbtn');
-  function set(l) { sec.dataset.lang = l; sec.lang = l; btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l)); try { localStorage.setItem('pt-lang', l); } catch (e) {} }
-  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.set)));
-  let saved = null; try { saved = localStorage.getItem('pt-lang'); } catch (e) {}
-  set(saved === 'en' || saved === 'es' ? saved : 'es');
 })();
 </script>
 </body>
